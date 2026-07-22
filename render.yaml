@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hoodiq
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: ROBINHOOD_RPC_URL
+        value: https://rpc.mainnet.chain.robinhood.com
+      - key: BUBBLEMAPS_PARTNER_ID
+        sync: false
+      - key: HONEYPOT_API_URL
+        sync: false
+      - key: BUBBLEMAPS_CLUSTER_API_URL
+        sync: false
+      - key: PROVIDER_API_KEY
+        sync: false
